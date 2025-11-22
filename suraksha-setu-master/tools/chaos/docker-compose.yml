@@ -1,0 +1,9 @@
+version: '3.8'
+services:
+  toxiproxy:
+    image: ghcr.io/shopify/toxiproxy:2.11.0
+    ports:
+      - "8474:8474" # API
+      - "8666:8666" # redis proxy port example
+      - "8777:8777" # postgres proxy port example
+    restart: unless-stopped

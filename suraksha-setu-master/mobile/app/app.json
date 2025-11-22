@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "SurakshaSetu",
+    "slug": "surakshasetu",
+    "scheme": "surakshasetu",
+    "version": "0.1.0",
+    "sdkVersion": "51.0.0",
+    "plugins": [
+      ["expo-image-picker"]
+    ],
+    "extra": {
+      "apiUrl": "http://localhost:3000/api/v1"
+    }
+  }
+}

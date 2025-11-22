@@ -1,0 +1,41 @@
+{
+  "title": "Suraksha Backend Overview",
+  "timezone": "browser",
+  "schemaVersion": 36,
+  "version": 1,
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Requests per Second",
+      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 },
+      "targets": [
+        { "expr": "sum(rate(http_request_duration_seconds_count[1m]))", "legendFormat": "RPS" }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "Error Rate (5xx)",
+      "gridPos": { "x": 12, "y": 0, "w": 12, "h": 8 },
+      "targets": [
+        { "expr": "sum(rate(http_request_duration_seconds_count{status_code=~\"5..\"}[5m]))", "legendFormat": "5xx/min" }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "p95 Latency",
+      "gridPos": { "x": 0, "y": 8, "w": 12, "h": 8 },
+      "targets": [
+        { "expr": "histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[5m])))", "legendFormat": "p95" }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "title": "CPU & Memory (process)",
+      "gridPos": { "x": 12, "y": 8, "w": 12, "h": 8 },
+      "targets": [
+        { "expr": "process_cpu_user_seconds_total", "legendFormat": "CPU user" },
+        { "expr": "process_resident_memory_bytes", "legendFormat": "RAM" }
+      ]
+    }
+  ]
+}
